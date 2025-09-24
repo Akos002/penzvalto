@@ -1,0 +1,57 @@
+﻿<Window x:Class="penzvalto.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Egyszerű pénzváltó" Height="500" Width="800"
+        KeyDown="Window_KeyDown">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBox x:Name="kijelzo" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                 FontSize="24" Margin="0,0,10,10" VerticalAlignment="Center"/>
+
+        <ComboBox x:Name="valutaCombo" Grid.Row="0" Grid.Column="2"
+                  FontSize="20" Margin="0,0,10,10" VerticalAlignment="Center"
+                  SelectedIndex="0" SelectionChanged="valutaCombo_SelectionChanged">
+            <ComboBoxItem Content="EUR"/>
+            <ComboBoxItem Content="USD"/>
+            <ComboBoxItem Content="GBP"/>
+        </ComboBox>
+
+        <CheckBox x:Name="reverseCheck" Grid.Row="1" Grid.Column="0"
+                  Content="Átváltás fordítva" FontSize="16" Margin="0,0,10,10"/>
+
+        <CheckBox x:Name="feeCheck" Grid.Row="1" Grid.Column="1"
+                  Content="Kezelési díj 5%" FontSize="16" Margin="0,0,10,10"/>
+
+        <Button x:Name="convertBtn" Grid.Row="1" Grid.Column="2"
+                Content="Átváltás" FontSize="18" Margin="0,0,10,10"
+                Click="convertBtn_Click"/>
+
+        <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Left">
+            <Button x:Name="clearBtn"
+                    Content="Törlés" FontSize="18" Margin="0,0,10,10"
+                    Click="clearBtn_Click"/>
+            <Button x:Name="convertAllBtn"
+                    Content="Összes átváltás" FontSize="18" Margin="0,0,10,10"
+                    Click="convertAllBtn_Click"/>
+        </StackPanel>
+
+        <TextBlock x:Name="resultBlock" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4"
+                   FontSize="24" Margin="0,10,0,10" Foreground="DarkBlue"/>
+
+        <GroupBox Header="Eddigi átváltások" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4" Margin="0,10,0,0">
+            <ListBox x:Name="historyList" FontSize="16"/>
+        </GroupBox>
+    </Grid>
+</Window>
